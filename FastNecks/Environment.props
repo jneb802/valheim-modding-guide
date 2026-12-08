@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+    <!--
+      Windows Valheim paths.
+      Set these as environment variables before building if your install is elsewhere.
+    -->
+    <PropertyGroup>
+        <VALHEIM_INSTALL Condition="'$(VALHEIM_INSTALL)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Valheim</VALHEIM_INSTALL>
+        <VALHEIM_MANAGED Condition="'$(VALHEIM_MANAGED)' == ''">$(VALHEIM_INSTALL)\valheim_Data\Managed</VALHEIM_MANAGED>
+        <BEPINEX_PATH Condition="'$(BEPINEX_PATH)' == ''">$(VALHEIM_INSTALL)\BepInEx</BEPINEX_PATH>
+        <BEPINEX_CORE Condition="'$(BEPINEX_CORE)' == ''">$(BEPINEX_PATH)\core</BEPINEX_CORE>
+        <BEPINEX_PLUGINS Condition="'$(BEPINEX_PLUGINS)' == ''">$(BEPINEX_PATH)\plugins</BEPINEX_PLUGINS>
+    </PropertyGroup>
+
+    <!-- BepInEx and Harmony -->
+    <ItemGroup>
+        <Reference Include="BepInEx">
+            <HintPath>$(BEPINEX_CORE)\BepInEx.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="0Harmony">
+            <HintPath>$(BEPINEX_CORE)\0Harmony.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+
+    <!-- Unity Engine -->
+    <ItemGroup>
+        <Reference Include="UnityEngine">
+            <HintPath>$(VALHEIM_MANAGED)\UnityEngine.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.CoreModule">
+            <HintPath>$(VALHEIM_MANAGED)\UnityEngine.CoreModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.UI">
+            <HintPath>$(VALHEIM_MANAGED)\UnityEngine.UI.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.UIModule">
+            <HintPath>$(VALHEIM_MANAGED)\UnityEngine.UIModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.AssetBundleModule">
+            <HintPath>$(VALHEIM_MANAGED)\UnityEngine.AssetBundleModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.ImageConversionModule">
+            <HintPath>$(VALHEIM_MANAGED)\UnityEngine.ImageConversionModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.InputLegacyModule">
+            <HintPath>$(VALHEIM_MANAGED)\UnityEngine.InputLegacyModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.IMGUIModule">
+            <HintPath>$(VALHEIM_MANAGED)\UnityEngine.IMGUIModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.TextRenderingModule">
+            <HintPath>$(VALHEIM_MANAGED)\UnityEngine.TextRenderingModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.ParticleSystemModule">
+            <HintPath>$(VALHEIM_MANAGED)\UnityEngine.ParticleSystemModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.PhysicsModule">
+            <HintPath>$(VALHEIM_MANAGED)\UnityEngine.PhysicsModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="Unity.TextMeshPro">
+            <HintPath>$(VALHEIM_MANAGED)\Unity.TextMeshPro.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+
+    <!--
+      Valheim game assemblies.
+      BepInEx.AssemblyPublicizer.MSBuild makes public copies of these DLLs in obj\ during each build,
+      so your mod can use private game code. After a Valheim update, the next build uses the new DLLs.
+    -->
+    <ItemGroup>
+        <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="assembly_valheim" Publicize="true">
+            <HintPath>$(VALHEIM_MANAGED)\assembly_valheim.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="assembly_guiutils" Publicize="true">
+            <HintPath>$(VALHEIM_MANAGED)\assembly_guiutils.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="assembly_utils" Publicize="true">
+            <HintPath>$(VALHEIM_MANAGED)\assembly_utils.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="SoftReferenceableAssets" Publicize="true">
+            <HintPath>$(VALHEIM_MANAGED)\SoftReferenceableAssets.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+
+</Project>
