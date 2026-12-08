@@ -30,7 +30,7 @@ You don't need any coding experience. You also don't need a mod manager, we're i
 4. Open your Valheim folder. In Steam, right click Valheim, then Manage, then Browse local files.
 5. Open the `BepInExPack_Valheim` folder from the zip. Copy everything inside it into your Valheim folder. Not the folder itself, the stuff inside it.
 
-**You should now see** a `BepInEx` folder, `winhttp.dll` and `doorstop_config.ini` next to `valheim.exe`.
+   **You should now see** a `BepInEx` folder, `winhttp.dll` and `doorstop_config.ini` next to `valheim.exe`.
 
 6. Launch the game once.
 
@@ -75,29 +75,29 @@ There are other ways to add content, like new items and creatures with asset bun
 2. Open PowerShell in the template folder. In File Explorer, open the folder, click the address bar, type `powershell` and press Enter.
 3. Run the dependency check:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\check-dependencies.ps1
-```
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\check-dependencies.ps1
+   ```
 
-**You should now see** `[OK]` next to every line, and `All dependency checks passed`. If a line says `[MISSING]`, it tells you how to fix it.
+   **You should now see** `[OK]` next to every line, and `All dependency checks passed`. If a line says `[MISSING]`, it tells you how to fix it.
 
 4. Run rename-mod with your mod name and your name. I'm calling mine FastNecks:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\rename-mod.ps1 FastNecks YourName
-```
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\rename-mod.ps1 FastNecks YourName
+   ```
 
-**You should now see** `Build succeeded` and then `Done.`
+   **You should now see** `Build succeeded` and then `Done.`
 
 5. Open `FastNecks.sln` in Visual Studio.
 6. Open `Source\Plugin.cs`. This is your mod. The important line is `HarmonyInstance.PatchAll(assembly);`. That tells Harmony to find every patch in your mod and apply it.
 7. Build and install:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1 -Install
-```
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\build.ps1 -Install
+   ```
 
-**You should now see** `Installed ...\FastNecks.dll to ...\BepInEx\plugins`.
+   **You should now see** `Installed ...\FastNecks.dll to ...\BepInEx\plugins`.
 
 8. Launch the game.
 
@@ -109,28 +109,28 @@ To change the game, you first have to find the code you want to change. For that
 
 1. Open ILSpy. Click File, then Open, and open `assembly_valheim.dll` from:
 
-```text
-C:\Program Files (x86)\Steam\steamapps\common\Valheim\valheim_Data\Managed
-```
+   ```text
+   C:\Program Files (x86)\Steam\steamapps\common\Valheim\valheim_Data\Managed
+   ```
 
 2. Search for `Character`. Every creature in the game is a Character, including the player.
 
-**You should now see** these two fields in `Character`:
+   **You should now see** these two fields in `Character`:
 
-```csharp
-public float m_speed = 10f;
-public float m_runSpeed = 20f;
-```
+   ```csharp
+   public float m_speed = 10f;
+   public float m_runSpeed = 20f;
+   ```
 
-`m_speed` is the normal speed and `m_runSpeed` is the running speed.
+   `m_speed` is the normal speed and `m_runSpeed` is the running speed.
 
 3. Now we need a method to patch. `Awake` runs when a creature spawns, so that's a good place to change its speed.
 
-```csharp
-protected virtual void Awake()
-```
+   ```csharp
+   protected virtual void Awake()
+   ```
 
-It's `protected`, so normally your mod can't use it. The publicized copy from step 4 is what lets you.
+   It's `protected`, so normally your mod can't use it. The publicized copy from step 4 is what lets you.
 
 4. How do we know which creature is a Neck? Every creature has a name in `m_name`. The Neck's name is `$enemy_neck`. The name isn't in the code, it's set on the creature in the game files. You can look up names in the [Jotunn English token list](https://valheim-modding.github.io/Jotunn/data/localization/translations/English.html): search for `Neck` and you'll find the row with `$enemy_neck`.
 
@@ -168,9 +168,9 @@ That's the whole mod. The finished version is in the [FastNecks folder](https://
 
 1. Close the game if it's open. Build and install again:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1 -Install
-```
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\build.ps1 -Install
+   ```
 
 2. Launch the game and load a world.
 3. Press F5 to open the console. Type `devcommands` and press Enter.

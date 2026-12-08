@@ -1,4 +1,15 @@
 title: Valheim Modding Starter Guide
 description: How to start making Valheim mods on Windows
 exclude:
+  - README.md
+  - LICENSE
   - FastNecks
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

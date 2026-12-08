@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0f1115">
+  <title>{{ page.title | default: site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <main>
+{{ content }}
+  </main>
+  <footer>
+    <a href="https://github.com/jneb802/valheim-modding-guide">Source on GitHub</a>
+  </footer>
+  <script src="{{ '/assets/copy.js' | relative_url }}"></script>
+</body>
+</html>
