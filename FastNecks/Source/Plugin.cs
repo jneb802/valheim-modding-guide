@@ -13,7 +13,7 @@ namespace FastNecks
     {
         private const string ModName = "FastNecks";
         private const string ModVersion = "1.0.0";
-        private const string Author = "warpalicious";
+        private const string Author = "Warpalicious";
         private const string ModGUID = Author + "." + ModName;
         private static string ConfigFileName = ModGUID + ".cfg";
         private static string ConfigFileFullPath = BepInEx.Paths.ConfigPath + Path.DirectorySeparatorChar + ConfigFileName;

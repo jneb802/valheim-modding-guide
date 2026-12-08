@@ -194,7 +194,7 @@ If nothing changed:
 
 Try changing other creatures, or other values on Character, and see what happens.
 
-If you get stuck, or you wanna share what you made, join my [Discord]([fill in: Discord invite link]). There are a lot of other mod developers there who can help.
+If you get stuck, or you wanna share what you made, join my [Discord](https://discord.gg/JBzSW8xJjk). There are a lot of other mod developers there who can help.
 
 More links:
 - [Valheim Modding Wiki](https://github.com/Valheim-Modding/Wiki/wiki)
