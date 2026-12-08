@@ -6,7 +6,7 @@ title: How to start making Valheim mods (Windows)
 
 Hey friends. This is the written version of my video [fill in: YouTube link]. It has every step and every link, so you can go at your own pace.
 
-By the end you'll have a mod called FastNecks that makes every Neck run at 100 speed.
+By the end you'll have a mod called FastNecks that makes every Neck run at 1000 speed.
 
 This guide is for Windows. A macOS setup guide is coming later.
 
@@ -149,8 +149,8 @@ namespace FastNecks
         static void Postfix(Character __instance)
         {
             if (__instance.m_name != "$enemy_neck") return;
-            __instance.m_speed = 100f;
-            __instance.m_runSpeed = 100f;
+            __instance.m_speed = 1000f;
+            __instance.m_runSpeed = 1000f;
         }
     }
 }
@@ -160,7 +160,7 @@ namespace FastNecks
 - `Postfix` means it runs right after Awake.
 - `__instance` is the creature that just spawned.
 - If it's not a Neck, we stop.
-- If it is a Neck, we set its speed and run speed to 100.
+- If it is a Neck, we set its speed and run speed to 1000.
 
 That's the whole mod. The finished version is in the [FastNecks folder](https://github.com/jneb802/valheim-modding-guide/tree/main/FastNecks) of this repo.
 

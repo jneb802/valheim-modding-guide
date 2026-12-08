@@ -8,8 +8,8 @@ namespace FastNecks
         static void Postfix(Character __instance)
         {
             if (__instance.m_name != "$enemy_neck") return;
-            __instance.m_speed = 100f;
-            __instance.m_runSpeed = 100f;
+            __instance.m_speed = 1000f;
+            __instance.m_runSpeed = 1000f;
         }
     }
 }
