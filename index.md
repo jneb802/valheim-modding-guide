@@ -177,9 +177,10 @@ That's the whole mod. The finished version is in the [FastNecks folder](https://
    powershell -ExecutionPolicy Bypass -File .\build.ps1 -Install
    ```
 
-2. Launch the game and load a world.
-3. Press F5 to open the console. Type `devcommands` and press Enter.
-4. Type `spawn Neck` and press Enter.
+2. Turn on the game console. In Steam, right-click Valheim, then click Properties. In Launch Options, type `-console`. Close the window. You only do this once.
+3. Launch the game and load a world.
+4. Press F5 to open the console. Type `devcommands` and press Enter.
+5. Type `spawn Neck` and press Enter.
 
 **You should now see** a Neck running way faster than normal.
 
