@@ -17,7 +17,7 @@ Most of this is setting up your development environment. It's a lot of steps, bu
 - Valheim, installed through Steam
 - BepInEx. This is what loads mods into the game.
 - An IDE, which is the program you write code in. I'm using Visual Studio Community, it's free.
-- The .NET SDK, so you can build your mod
+- The .NET SDK, so you can build your mod. It comes with Visual Studio.
 - My mod template, which sets up the project for you
 
 You don't need any coding experience. You also don't need a mod manager, we're installing everything by hand so you can see how it works.
@@ -25,28 +25,31 @@ You don't need any coding experience. You also don't need a mod manager, we're i
 ## 2. Install BepInEx
 
 1. Go to [BepInExPack_Valheim by denikson](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/) on Thunderstore. Use this one, not the plain BepInEx from GitHub, because this pack is set up for Valheim.
-2. Click Manual Download.
+2. Click Download.
 3. Extract the zip somewhere outside your game folder.
 4. Open your Valheim folder. In Steam, right click Valheim, then Manage, then Browse local files.
 5. Open the `BepInExPack_Valheim` folder from the zip. Copy everything inside it into your Valheim folder. Not the folder itself, the stuff inside it.
 
    **You should now see** a `BepInEx` folder, `winhttp.dll` and `doorstop_config.ini` next to `valheim.exe`.
 
-6. Launch the game once.
+6. Launch the game once, wait for the main menu, then quit.
 
-**You should now see** a console window open next to the game. That means BepInEx is working. Close the game.
+**You should now see** new `config` and `plugins` folders inside `BepInEx`, and a `LogOutput.log` file. Open `LogOutput.log`, it should have a line with `Chainloader startup complete`. That means BepInEx is working.
+
+This pack doesn't open a console window by default, so `LogOutput.log` is where you check what BepInEx did.
 
 ## 3. Install Visual Studio and .NET
 
 1. Download [Visual Studio Community](https://visualstudio.microsoft.com/vs/community/).
-2. In the installer, check **.NET desktop development**. That's the only workload you need.
-3. Install the [.NET SDK](https://dotnet.microsoft.com/download), version 8 or newer.
+2. In the installer, check **.NET desktop development**. That's the only workload you need, and it installs the .NET SDK too.
 
-**You should now see** your SDK version when you open PowerShell and run:
+**You should now see** your SDK version when you open a new PowerShell window and run:
 
 ```powershell
 dotnet --list-sdks
 ```
+
+If it says no SDKs were found, install the [.NET SDK](https://dotnet.microsoft.com/download) yourself, version 8 or newer.
 
 Rider works too if you already use it, the steps are pretty much the same.
 
@@ -71,8 +74,8 @@ There are other ways to add content, like new items and creatures with asset bun
 
 ## 6. Get the template
 
-1. Go to my [Windows mod template](https://github.com/jneb802/valheimModTemplateWindows). Clone it, or click Code, then Download ZIP and extract it.
-2. Open PowerShell in the template folder. In File Explorer, open the folder, click the address bar, type `powershell` and press Enter.
+1. Go to my [Windows mod template](https://github.com/jneb802/valheimModTemplateWindows). Clone it, or click Code, then Download ZIP and extract it. The zip has a folder inside a folder, both called `valheimModTemplateWindows-main`. Open the inner one, that's the one with the `.ps1` files.
+2. Open PowerShell in the template folder. In File Explorer, open the folder, click the empty part of the address bar, type `powershell` and press Enter.
 3. Run the dependency check:
 
    ```powershell
@@ -89,7 +92,7 @@ There are other ways to add content, like new items and creatures with asset bun
 
    **You should now see** `Build succeeded` and then `Done.`
 
-5. Open `FastNecks.sln` in Visual Studio.
+5. Double click `FastNecks.sln` to open it in Visual Studio. If Windows asks which app to use, pick Visual Studio. The first time, Visual Studio asks you to sign in (you can skip it), to pick a theme, and if you trust the folder. Click Trust and continue, it's your own project.
 6. Open `Source\Plugin.cs`. This is your mod. The important line is `HarmonyInstance.PatchAll(assembly);`. That tells Harmony to find every patch in your mod and apply it.
 7. Build and install:
 
@@ -101,11 +104,13 @@ There are other ways to add content, like new items and creatures with asset bun
 
 8. Launch the game.
 
-**You should now see** `Loading [FastNecks 1.0.0]` in the console window. Your mod is loading. It just doesn't do anything yet.
+**You should now see** `Loading [FastNecks 1.0.0]` in `BepInEx\LogOutput.log` in your Valheim folder. Your mod is loading. It just doesn't do anything yet.
 
 ## 7. Find the game's code
 
 To change the game, you first have to find the code you want to change. For that we use a decompiler. I'm using [ILSpy](https://github.com/icsharpcode/ILSpy/releases), it's free.
+
+On the release page, scroll down to Assets and download the zip with `selfcontained` and `x64` in the name. That one runs without installing another .NET version. Extract it and run `ILSpy.exe`.
 
 1. Open ILSpy. Click File, then Open, and open `assembly_valheim.dll` from:
 
@@ -113,7 +118,7 @@ To change the game, you first have to find the code you want to change. For that
    C:\Program Files (x86)\Steam\steamapps\common\Valheim\valheim_Data\Managed
    ```
 
-2. Search for `Character`. Every creature in the game is a Character, including the player.
+2. Click the search button and type `t:Character`, then double click `Character`. Every creature in the game is a Character, including the player.
 
    **You should now see** these two fields in `Character`:
 
@@ -179,7 +184,7 @@ That's the whole mod. The finished version is in the [FastNecks folder](https://
 **You should now see** a Neck running way faster than normal.
 
 If nothing changed:
-- Check the BepInEx console for red errors.
+- Check `BepInEx\LogOutput.log` for errors.
 - Make sure the new `FastNecks.dll` got copied into `BepInEx\plugins`. Check the date on the file.
 
 ## 10. How to undo it
